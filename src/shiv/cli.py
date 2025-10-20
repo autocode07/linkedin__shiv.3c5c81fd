@@ -51,9 +51,6 @@ def validate_interpreter(interpreter_path: Optional[str] = None) -> Path:
 
     :param interpreter_path: A path to a Python interpreter.
     """
-    real_path = Path(sys.executable) if interpreter_path is None else Path(
-        interpreter_path
-    )
 
     if real_path.exists():
         return real_path
