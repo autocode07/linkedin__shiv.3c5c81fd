@@ -58,16 +58,8 @@ def install(interpreter_path: str, args: List[str]) -> None:
 
     """
     with clean_pip_env():
-
-        process = subprocess.Popen(
-            [interpreter_path, "-m", "pip", "--disable-pip-version-check", "install"] + args,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-        )
-
-        for output in process.stdout:
-            if output:
-                print(output.decode().rstrip())
-
-        if process.wait() > 0:
-            sys.exit(PIP_INSTALL_ERROR)
+        cmd = [interpreter_path, '-m', 'pip', 'install'] + args
+        try:
+            subprocess.check_call(cmd)
+        except subprocess.CalledProcessError as e:
+            raise RuntimeError(PIP_INSTALL_ERROR.format(e.returncode)) from e
