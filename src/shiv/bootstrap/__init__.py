@@ -65,10 +65,6 @@ def extract_site_packages(archive, target_path):
     """
     target_path_tmp = Path(target_path.parent, target_path.stem + ".tmp")
 
-    for filename in archive.namelist():
-        if filename.startswith("site-packages"):
-            archive.extract(filename, target_path_tmp)
-
     # compile pyc with stderr silenced
     compileall.compile_dir(target_path_tmp, quiet=2, workers=0)
 
