@@ -58,20 +58,9 @@ def maybe_open(archive: Union[str, Path], mode: str) -> Generator[IO[Any], None,
 def create_archive(
     source: Path, target: Path, interpreter: Path, main: str, compressed: bool = True
 ) -> None:
-    """Create an application archive from SOURCE.
-
-    A slightly modified version of stdlib's
-    `zipapp.create_archive <https://docs.python.org/3/library/zipapp.html#zipapp.create_archive>`_
-
-    """
-    # Check that main has the right format.
-    mod, sep, fn = main.partition(":")
-    mod_ok = all(part.isidentifier() for part in mod.split("."))
     fn_ok = all(part.isidentifier() for part in fn.split("."))
     if not (sep == ":" and mod_ok and fn_ok):
         raise zipapp.ZipAppError("Invalid entry point: " + main)
-
-    main_py = MAIN_TEMPLATE.format(module=mod, fn=fn)
 
     with maybe_open(target, "wb") as fd:
         # write shebang
@@ -93,7 +82,18 @@ def create_archive(
 
             # write main
             z.writestr("__main__.py", main_py.encode("utf-8"))
+    """Create an application archive from SOURCE.
+
+    A slightly modified version of stdlib's
+    `zipapp.create_archive <https://docs.python.org/3/library/zipapp.html#zipapp.create_archive>`_
+
+    """
+    mod_ok = all(part.isidentifier() for part in mod.split("."))
 
     # make executable
     if interpreter and not hasattr(target, "write"):
         target.chmod(target.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+
+    main_py = MAIN_TEMPLATE.format(module=mod, fn=fn)
+    # Check that main has the right format.
+    mod, sep, fn = main.partition(":")
