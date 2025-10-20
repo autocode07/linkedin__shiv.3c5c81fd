@@ -28,6 +28,7 @@ class Environment:
         self._entry_point = entry_point
 
     @classmethod
+    @classmethod
     def from_json(cls, json_data):
         return Environment(**json.loads(json_data))
 
