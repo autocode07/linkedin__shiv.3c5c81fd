@@ -66,12 +66,9 @@ def create_archive(
     """
     # Check that main has the right format.
     mod, sep, fn = main.partition(":")
-    mod_ok = all(part.isidentifier() for part in mod.split("."))
     fn_ok = all(part.isidentifier() for part in fn.split("."))
     if not (sep == ":" and mod_ok and fn_ok):
         raise zipapp.ZipAppError("Invalid entry point: " + main)
-
-    main_py = MAIN_TEMPLATE.format(module=mod, fn=fn)
 
     with maybe_open(target, "wb") as fd:
         # write shebang
@@ -87,8 +84,6 @@ def create_archive(
                 # skip compiled files
                 if child.suffix == '.pyc':
                     continue
-
-                arcname = child.relative_to(source)
                 z.write(child.as_posix(), arcname.as_posix())
 
             # write main
