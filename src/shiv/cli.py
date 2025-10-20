@@ -62,15 +62,24 @@ def validate_interpreter(interpreter_path: Optional[str] = None) -> Path:
         sys.exit(INVALID_PYTHON.format(path=real_path))
 
 
-def copy_bootstrap(bootstrap_target: Path) -> None:
+def copy_bootstrap(bootstrap_target: Path) ->None:
     """Copy bootstrap code from shiv into the pyz.
 
     :param bootstrap_target: The temporary directory where we are staging pyz contents.
     """
-    for bootstrap_file in importlib_resources.contents(bootstrap):
-        if importlib_resources.is_resource(bootstrap, bootstrap_file):
-            with importlib_resources.path(bootstrap, bootstrap_file) as f:
-                shutil.copyfile(f.absolute(), bootstrap_target / f.name)
+    # Get the bootstrap package
+    bootstrap_package = importlib_resources.files(bootstrap)
+    
+    # Copy all files from the bootstrap package to the target directory
+    for item in bootstrap_package.iterdir():
+        if item.is_file():
+            target_file = bootstrap_target / item.name
+            target_file.write_bytes(item.read_bytes())
+        elif item.is_dir():
+            target_dir = bootstrap_target / item.name
+            target_dir.mkdir(exist_ok=True)
+            # Recursively copy directory contents
+            shutil.copytree(item, target_dir, dirs_exist_ok=True)
 
 
 @click.command(
