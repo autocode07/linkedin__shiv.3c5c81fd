@@ -43,20 +43,6 @@ def clean_pip_env() -> Generator[None, None, None]:
 
 
 def install(interpreter_path: str, args: List[str]) -> None:
-    """`pip install` as a function.
-
-    Accepts a list of pip arguments.
-
-    .. code-block:: py
-
-        >>> install('/usr/local/bin/python3', ['numpy', '--target', 'site-packages'])
-        Collecting numpy
-        Downloading numpy-1.13.3-cp35-cp35m-manylinux1_x86_64.whl (16.9MB)
-            100% || 16.9MB 53kB/s
-        Installing collected packages: numpy
-        Successfully installed numpy-1.13.3
-
-    """
     with clean_pip_env():
 
         process = subprocess.Popen(
@@ -71,3 +57,17 @@ def install(interpreter_path: str, args: List[str]) -> None:
 
         if process.wait() > 0:
             sys.exit(PIP_INSTALL_ERROR)
+    """`pip install` as a function.
+
+    Accepts a list of pip arguments.
+
+    .. code-block:: py
+
+        >>> install('/usr/local/bin/python3', ['numpy', '--target', 'site-packages'])
+        Collecting numpy
+        Downloading numpy-1.13.3-cp35-cp35m-manylinux1_x86_64.whl (16.9MB)
+            100% || 16.9MB 53kB/s
+        Installing collected packages: numpy
+        Successfully installed numpy-1.13.3
+
+    """

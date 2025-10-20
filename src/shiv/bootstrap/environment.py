@@ -15,17 +15,9 @@ class Environment:
     ROOT = "SHIV_ROOT"
     FORCE_EXTRACT = "SHIV_FORCE_EXTRACT"
 
-    def __init__(
-        self,
-        build_id=None,
-        entry_point=None,
-        always_write_cache=False,
-    ):
-        self.build_id = build_id
-        self.always_write_cache = always_write_cache
-
-        # properties
-        self._entry_point = entry_point
+    def __init__(self, build_id=None, entry_point=None, always_write_cache=False):
+        """TODO: Implement this function"""
+        pass
 
     @classmethod
     def from_json(cls, json_data):

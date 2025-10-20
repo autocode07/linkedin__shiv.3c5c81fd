@@ -52,9 +52,8 @@ def cache_path(archive, root_dir, build_id):
     :param ZipFile archive: The zipfile object we are bootstrapping from.
     :param str buidl_id: The build id generated at zip creation.
     """
-    root = root_dir or Path("~/.shiv").expanduser()
-    name = Path(archive.filename).stem
-    return root / f"{name}_{build_id}"
+    """TODO: Implement this function"""
+    pass
 
 
 def extract_site_packages(archive, target_path):
