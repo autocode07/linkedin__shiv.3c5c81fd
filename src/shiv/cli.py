@@ -55,12 +55,6 @@ def validate_interpreter(interpreter_path: Optional[str] = None) -> Path:
         interpreter_path
     )
 
-    if real_path.exists():
-        return real_path
-
-    else:
-        sys.exit(INVALID_PYTHON.format(path=real_path))
-
 
 def copy_bootstrap(bootstrap_target: Path) -> None:
     """Copy bootstrap code from shiv into the pyz.
